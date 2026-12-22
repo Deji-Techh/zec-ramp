@@ -1,0 +1,12 @@
+# AI Rules — zec-ramp (website)
+
+- Stack: Vite + React 19 + Tailwind CSS v4 + React Router (HashRouter) + zustand + React Query.
+- Commands: `bun run dev` (preview), `bun run build` (tsc + build), `bun run test` (vitest), `bun run test:e2e` (playwright), `bun run lint` (tsc --noEmit).
+- Paths: routes in `src/pages/` (add a Route in `src/App.tsx`); shared UI ONLY in `src/components/ui/`; features in `src/components/`; slices in `src/store/`; backend calls through `src/lib/api.ts`; tokens in `src/design/` + `.caide/design-spec.json`.
+- Product spec: `.caide/app-spec.json` is authoritative for routes, entities and acceptance criteria; it is rendered to `.caide/spec.md`. Do not add a route or table the spec does not name without updating the spec first.
+- Tailwind v4 is wired through `@tailwindcss/vite` in `vite.config.ts`. Keep that plugin; without it utilities silently do nothing.
+- UI kit law: reuse Button/Input/Card/Dialog/Badge/Tabs/Switch/Avatar/Skeleton/EmptyState and the section blocks in `src/components/ui/` (AppShell, PageHeader, StatRow, DataList, SettingsGroup, Blocks.tsx: Hero, SearchBar, FilterBar, TrendChart, DataTable, Feed, DetailHeader, DetailBody, Form, CheckoutSummary, PricingTable, FeatureGrid, Testimonials, Calendar, MapPanel, Kanban, ActivityFeed, Footer) — never hand-roll parallel components, never hard-code colors (theme vars only).
+- Client-only app: NEVER reference server secrets or `process.env.DATABASE_URL` from `src/` — the Vite bundle is public. Server config uses `VITE_`-prefixed vars documented in `.env.example`.
+- Styling: Tailwind utilities first; theme tokens are GENERATED in `src/design/tokens.css` from the app's design direction (never hand-edit) and exposed as Tailwind utilities — `bg-background bg-surface bg-surface-raised text-fg text-muted text-faint border-border bg-accent text-on-accent bg-accent-soft rounded-control rounded-card rounded-sheet rounded-button font-display text-display text-title`; light mode via `.light` class (see ThemeToggle + theme store).
+- Every route renders inside `Layout` inside `ErrorBoundary`; keep both mounted. Add e2e coverage in `e2e/` for new user flows.
+- States: implement declared loading/empty/error states with Skeleton/EmptyState/retry surfaces. `useScenarioState()` reads the dev-only `?caide_state=empty|loading|error|offline|sheet` override so the review harness can inspect them deterministically.

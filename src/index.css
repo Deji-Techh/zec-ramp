@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Theme tokens are generated from the design direction: src/design/tokens.css */
+@import "./design/tokens.css";
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Motion primitives (041). Transform/opacity only; durations and easing come
+   from the generated design direction, so the whole app shares one character. */
+@keyframes caide-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes caide-check {
+  to { stroke-dashoffset: 0; }
+}
+.caide-page-enter {
+  animation: caide-enter var(--motion-local) var(--motion-ease) both;
+}
+.caide-stagger > * {
+  animation: caide-enter var(--motion-quick) var(--motion-ease) both;
+}
+.caide-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.caide-stagger > *:nth-child(2) { animation-delay: 24ms; }
+.caide-stagger > *:nth-child(3) { animation-delay: 48ms; }
+.caide-stagger > *:nth-child(4) { animation-delay: 72ms; }
+.caide-stagger > *:nth-child(5) { animation-delay: 96ms; }
+.caide-stagger > *:nth-child(6) { animation-delay: 120ms; }
+.caide-stagger > *:nth-child(7) { animation-delay: 144ms; }
+.caide-stagger > *:nth-child(8) { animation-delay: 168ms; }
+.caide-press {
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+.caide-press:active {
+  transform: scale(0.97);
+}
+.caide-press-soft:active {
+  transform: scale(0.985);
+}
+
+/* Reduced motion: every transition collapses to an instant state change.
+   Honor this in components too — never animate layout properties. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reduce-motion-off {
+    display: none !important;
+  }
+}

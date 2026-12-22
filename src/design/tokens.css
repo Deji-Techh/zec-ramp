@@ -1,0 +1,116 @@
+/*
+ * @generated caide-design-direction — direction "clear" (Clinical Clear).
+ * Regenerated when the app's design direction changes. Reference these tokens;
+ * do not hand-edit values. To change the look, change the direction (blueprint
+ * style) or remove this marker line to take ownership of the file.
+ */
+
+:root,
+:root.light {
+  color-scheme: light;
+  --background: #F6F9FA;
+  --background-alt: #EEF3F5;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --border: #DCE5E9;
+  --text-primary: #0E1D24;
+  --text-muted: #4A5E68;
+  --text-faint: #84959D;
+  --accent: #0B7A75;
+  --on-accent: #FFFFFF;
+  --accent-soft: #D5E7E7;
+  --success: #16824F;
+  --warning: #9C6400;
+  --error: #C22F3D;
+  --text: #0E1D24;
+  --muted: #4A5E68;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #0D1517;
+  --background-alt: #111B1E;
+  --surface: #152124;
+  --surface-raised: #1C2A2E;
+  --border: #26373C;
+  --text-primary: #E6F0F2;
+  --text-muted: #9AB0B6;
+  --text-faint: #61767C;
+  --accent: #3CC2B8;
+  --on-accent: #0D1517;
+  --accent-soft: #163837;
+  --success: #49C487;
+  --warning: #E8B04E;
+  --error: #F2737E;
+  --text: #E6F0F2;
+  --muted: #9AB0B6;
+}
+
+:root {
+  --font-display-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono-family: ui-monospace, "SF Mono", Menlo, "Roboto Mono", Consolas, monospace;
+  --space-screen: 20px;
+  --space-gap: 16px;
+  --motion-press: 100ms;
+  --motion-quick: 150ms;
+  --motion-local: 220ms;
+  --motion-navigation: 300ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Tailwind utilities: bg-surface, text-fg, text-muted, border-border,
+   bg-accent, text-on-accent, rounded-card, rounded-button, font-display,
+   text-display … all resolve to the tokens above. */
+@theme inline {
+  --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-fg: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-sheet: 20px;
+  --radius-button: 10px;
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-mono: var(--font-mono-family);
+  --ease-direction: var(--motion-ease);
+  --text-display: 28px;
+  --text-display--line-height: 34px;
+  --text-display--letter-spacing: -0.4px;
+  --text-display--font-weight: 700;
+  --text-title: 22px;
+  --text-title--line-height: 28px;
+  --text-title--letter-spacing: -0.2px;
+  --text-title--font-weight: 600;
+  --text-headline: 17px;
+  --text-headline--line-height: 22px;
+  --text-headline--letter-spacing: 0px;
+  --text-headline--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--letter-spacing: 0px;
+  --text-body--font-weight: 400;
+  --text-callout: 15px;
+  --text-callout--line-height: 21px;
+  --text-callout--letter-spacing: 0px;
+  --text-callout--font-weight: 400;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+  --text-caption--letter-spacing: 0px;
+  --text-caption--font-weight: 400;
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
+  --text-micro--letter-spacing: 0.2px;
+  --text-micro--font-weight: 600;
+}
